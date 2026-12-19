@@ -124,7 +124,8 @@ test('opt-in page sharing omits query tokens and fragments', () => {
   const text = new URL(
     app.document.querySelector('nav a').href,
   ).searchParams.get('text');
-  assert.ok(text.includes('https://store.example/urun/test'));
+  const [, sharedUrl] = text.split('\n');
+  assert.equal(sharedUrl, 'https://store.example/urun/test');
   assert.equal(text.includes('private'), false);
   assert.equal(text.includes('customer'), false);
   app.dom.window.close();
